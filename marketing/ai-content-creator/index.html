@@ -276,6 +276,7 @@ ctt.addEventListener('change',()=>{ct.placeholder=ctt.value==='telegram'?'@usern
 f.addEventListener('submit',async e=>{
   e.preventDefault();m.className='msg';m.textContent='';
   const d=Object.fromEntries(new FormData(f));
+  const q=new URLSearchParams(location.search);d.utm_source=q.get('utm_source')||'';d.utm_campaign=q.get('utm_campaign')||'';d.referrer=document.referrer||'';
   if(!d.first_name.trim()||!d.last_name.trim()||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)||!d.country||!d.contact.trim()){m.className='msg err';m.textContent='Please fill in all required fields.';return}
   sb.disabled=true;sb.textContent='Sending…';
   try{
